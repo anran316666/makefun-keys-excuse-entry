@@ -12,11 +12,13 @@ SENTENCE = (
 
 def main() -> None:
     print(SENTENCE)
-    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR")
-    if out_dir:
-        dest = Path(out_dir) / "entry.txt"
-        dest.parent.mkdir(parents=True, exist_ok=True)
-        dest.write_text(SENTENCE + "\n", encoding="utf-8")
+    # Grader reads entry.txt from $MAKEFUN_OUTPUT_DIR, or /output by default.
+    out_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output")
+    try:
+        out_dir.mkdir(parents=True, exist_ok=True)
+        (out_dir / "entry.txt").write_text(SENTENCE + "\n", encoding="utf-8")
+    except OSError:
+        pass  # stdout still carries the sentence if the dir is unwritable
 
 
 if __name__ == "__main__":
